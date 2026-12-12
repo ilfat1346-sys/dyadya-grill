@@ -1325,7 +1325,7 @@ html:has(#panel[open]) { overflow: hidden; }
     if (!data?.products?.length) return;
     const oldId = current()?.id;
     catalog = data;
-    byId('demo').textContent = window.GrillSiteOffline ? 'Баймак · Офлайн' : data.shop.demo ? 'Баймак · Демо' : 'Баймак';
+    byId('demo').textContent = window.GrillSiteOffline ? 'Баймак · Демо' : data.shop.demo ? 'Баймак · Демо' : 'Баймак';
     byId('thumbs').replaceChildren();
     data.products.forEach((product, index) => {
       const button = document.createElement('button');
@@ -1350,8 +1350,8 @@ html:has(#panel[open]) { overflow: hidden; }
     byId('menu-notice').hidden = !data.shop.demo;
     byId('delivery-note').hidden = !data.shop.demo;
     if (window.GrillSiteOffline) {
-      byId('menu-notice').textContent = 'Офлайн-демо. Можно собрать корзину. Для отправки заказа нужен сервер.';
-      byId('delivery-note').textContent = 'Демонстрационные условия. В автономной версии отправка заказа недоступна.';
+      byId('menu-notice').textContent = 'Меню и цены демонстрационные. Можно собрать корзину и посмотреть итоговую сумму.';
+      byId('delivery-note').textContent = 'Условия доставки приведены для примера. Демо-сайт не принимает заказы.';
     }
     byId('pickup').textContent = data.shop.pickupAddress + '. ' + data.shop.hours + '.';
     byId('payment').textContent = data.paymentMethods.map(item => item.name).join(', ');
@@ -2130,8 +2130,8 @@ html:has(#panel[open]) { overflow: hidden; }
   function checkout() {
     if (!cart.length) return openCart();
     if (offline) {
-      return show('offline', 'Оформление', message('Нужен сервер заказов',
-        'В офлайн-версии можно выбрать блюда и собрать корзину. Заказ можно отправить на сайте с подключённым сервером.',
+      return show('offline', 'Оформление', message('Это демонстрация сайта',
+        'Вы можете менять состав блюд и смотреть итоговую сумму. Корзина остаётся у вас, заказ в заведение не отправляется.',
         'cart', 'Вернуться в корзину'), '', 'cart');
     }
     if (!catalog) return show('offline', 'Оформление', message('Меню не загрузилось', 'Обновите меню, чтобы рассчитать заказ.',
